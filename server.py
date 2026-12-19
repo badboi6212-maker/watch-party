@@ -274,7 +274,15 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/poll":
             return self.handle_poll()
         if path == "/api/info":
-            return self.send_json({"lan": get_lan_ip(), "port": PORT})
+            return self.send_json(
+                {
+                    "lan": get_lan_ip(),
+                    "port": PORT,
+                    "app": "Watch Party",
+                    "author": "sickxon3",
+                    "credit": "created by sickxon3",
+                }
+            )
         if path == "/api/leave":
             qs = urllib.parse.parse_qs(parsed.query)
             uid = (qs.get("uid") or [""])[0]
