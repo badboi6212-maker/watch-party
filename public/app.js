@@ -226,6 +226,10 @@
         renderUsers(data);
         break;
       case "video-update":
+        // The player already applied our own action locally. Applying the
+        // echoed event would re-seek/re-suppress and could swallow a quick
+        // follow-up action (e.g. pause right after a seek).
+        if (data && data.byUid && data.byUid === uid) break;
         onVideoUpdate(data, ageMs || 0);
         break;
       case "source-changed":
