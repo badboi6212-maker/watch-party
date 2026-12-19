@@ -526,6 +526,7 @@ class Handler(BaseHTTPRequestHandler):
                     "time": room["time"],
                     "playing": room["playing"],
                     "by": user["name"],
+                    "byUid": uid,
                 },
             )
             return self.send_json({"ok": True})
