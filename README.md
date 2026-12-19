@@ -1,5 +1,7 @@
 # 🍿 Watch Party
 
+> **created by sickxon3**
+
 A self-hosted watch party app — watch videos together, perfectly in sync.
 
 Built with **pure Python standard library** (no `pip install` needed) and a
