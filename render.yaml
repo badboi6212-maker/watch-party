@@ -1,0 +1,19 @@
+# Render Blueprint — deploys Watch Party as a free web service.
+# Usage: https://dashboard.render.com → New → Blueprint → connect this repo → Apply.
+#
+# Notes about the Free plan:
+# - Spins down after ~15 min without traffic; next request wakes it (~1 min).
+#   Rooms live in memory, so they reset when it sleeps/restarts.
+# - Ephemeral disk: uploaded videos are removed on spin-down/restart.
+#   YouTube links and direct video URLs are not affected.
+services:
+  - type: web
+    name: watch-party
+    runtime: docker
+    plan: free
+    region: singapore # closest to India / Indonesia (options: oregon, ohio, virginia, frankfurt, singapore)
+    healthCheckPath: /api/info
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
