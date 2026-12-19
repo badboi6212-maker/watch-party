@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watch Party 🍿</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- ===================== Landing ===================== -->
+  <div id="landing" class="screen">
+    <div class="landing-card">
+      <div class="logo">🍿</div>
+      <h1>Watch Party</h1>
+      <p class="tagline">Watch videos together — perfectly in sync, from anywhere on your network.</p>
+
+      <div class="field">
+        <label for="nameInput">Your name</label>
+        <input id="nameInput" maxlength="24" placeholder="e.g. Aarav" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label for="roomInput">Room code <span class="hint">optional</span></label>
+        <input id="roomInput" maxlength="8" placeholder="Leave empty to create a new room" autocomplete="off" />
+      </div>
+
+      <div id="landingError" class="error hidden"></div>
+
+      <div class="landing-actions">
+        <button id="createBtn" class="btn primary">✨ Create New Room</button>
+        <button id="joinBtn" class="btn ghost">Join Room →</button>
+      </div>
+
+      <div class="lan-hint" id="lanHint"></div>
+    </div>
+    <div class="landing-foot">Works on your Wi-Fi network or anywhere you deploy it.</div>
+  </div>
+
+  <!-- ===================== Room ===================== -->
+  <div id="room" class="screen hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo small">🍿</div>
+        <div class="brand-text">Watch Party</div>
+      </div>
+
+      <button id="roomCode" class="code-pill" title="Click to copy room code">
+        <span class="code-label">ROOM</span>
+        <span id="roomCodeText">······</span>
+        <span class="copy-icon">⧉</span>
+      </button>
+
+      <div class="topbar-right">
+        <button id="inviteBtn" class="pill-btn" title="Copy invite link">
+          <span>🔗</span><span class="invite-label">Invite</span>
+        </button>
+        <button id="peopleBtn" class="pill-btn" title="People">
+          <span>👥</span><span id="peopleCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="room-main">
+      <section class="stage">
+        <div class="stage-inner">
+          <div id="videoArea" class="video-area">
+            <div class="empty-state">
+              <div class="empty-icon">🎬</div>
+              <h2>Nothing playing yet</h2>
+              <p>Paste a YouTube link or direct video URL below, or upload a file to get started.</p>
+            </div>
+          </div>
+
+          <div class="source-bar" id="sourceBar">
+            <input id="sourceInput" placeholder="Paste a YouTube or video URL…" autocomplete="off" />
+            <button id="loadBtn" class="btn primary small">Load</button>
+            <label class="btn upload-btn" id="uploadBtn">
+              ⬆ Upload
+              <input type="file" id="fileInput" accept="video/*" hidden />
+            </label>
+          </div>
+          <div id="uploadStatus" class="upload-status hidden"></div>
+          <div class="stage-meta">
+            <span id="nowPlaying" class="now-playing"></span>
+            <span id="controlHint" class="control-hint"></span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="sidebar-tabs">
+          <button class="tab-btn active" data-tab="chat">Chat</button>
+          <button class="tab-btn" data-tab="people">People <span id="tabPeopleCount">0</span></button>
+        </div>
+
+        <div class="tab-content" id="tab-chat">
+          <div class="chat-messages" id="chatMessages"></div>
+          <form class="chat-form" id="chatForm">
+            <input id="chatInput" placeholder="Type a message…" maxlength="500" autocomplete="off" />
+            <button type="submit" class="send-btn" title="Send">➤</button>
+          </form>
+        </div>
+
+        <div class="tab-content hidden" id="tab-people">
+          <div class="people-list" id="peopleList"></div>
+          <div class="host-setting">
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Host-only controls</div>
+                <div class="setting-sub">Only the host can play, pause, seek, or change the video.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="hostOnlyToggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div id="hostNote" class="host-note"></div>
+          </div>
+        </div>
+
+        <div class="reactions" id="reactionsBar">
+          <button data-emoji="❤️">❤️</button>
+          <button data-emoji="😂">😂</button>
+          <button data-emoji="😮">😮</button>
+          <button data-emoji="🔥">🔥</button>
+          <button data-emoji="👏">👏</button>
+        </div>
+      </aside>
+    </main>
+
+    <div id="reactionLayer" class="reaction-layer"></div>
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
