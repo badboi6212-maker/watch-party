@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Watch Party 🍿</title>
+  <meta name="author" content="sickxon3" />
+  <meta name="description" content="Watch Party — created by sickxon3" />
+  <meta property="og:title" content="Watch Party 🍿 • created by sickxon3" />
+  <meta property="og:description" content="Watch videos together in perfect sync — created by sickxon3" />
+  <meta name="theme-color" content="#0a0c16" />
+  <title>Watch Party 🍿 • created by sickxon3</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
@@ -12,6 +17,7 @@
     <div class="landing-card">
       <div class="logo">🍿</div>
       <h1>Watch Party</h1>
+      <div class="maker">created by sickxon3</div>
       <p class="tagline">Watch videos together — perfectly in sync, from anywhere on your network.</p>
 
       <div class="field">
@@ -33,7 +39,7 @@
 
       <div class="lan-hint" id="lanHint"></div>
     </div>
-    <div class="landing-foot">Works on your Wi-Fi network or anywhere you deploy it.</div>
+    <div class="landing-foot">created by <b>sickxon3</b> · Works on your Wi-Fi network or anywhere you deploy it.</div>
   </div>
 
   <!-- ===================== Room ===================== -->
@@ -41,7 +47,10 @@
     <header class="topbar">
       <div class="topbar-left">
         <div class="logo small">🍿</div>
-        <div class="brand-text">Watch Party</div>
+        <div class="brand-block">
+          <div class="brand-text">Watch Party</div>
+          <div class="brand-by">created by sickxon3</div>
+        </div>
       </div>
 
       <button id="roomCode" class="code-pill" title="Click to copy room code">
@@ -125,12 +134,16 @@
           <button data-emoji="🔥">🔥</button>
           <button data-emoji="👏">👏</button>
         </div>
+        <div class="sidebar-credit">created by sickxon3</div>
       </aside>
     </main>
 
     <div id="reactionLayer" class="reaction-layer"></div>
     <div id="toast" class="toast"></div>
   </div>
+
+  <!-- Full-screen tiled watermark (non-interactive, sits above everything except toast) -->
+  <div class="watermark" aria-hidden="true"></div>
 
   <script src="/app.js"></script>
 </body>
